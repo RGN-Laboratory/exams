@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Exams | Competitive Examination Preparation</title>
+    <meta
+      name="description"
+      content="Structured preparation for academic, professional and government examinations."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #fff;
+        color: #000;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        border-inline: 14px solid transparent;
+        border-image: repeating-linear-gradient(#000 0 10px, #fff 10px 26px) 0
+          14;
+      }
+      h1,
+      h2,
+      h3,
+      nav,
+      .btn,
+      legend,
+      caption {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.3;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px dashed #000;
+        outline-offset: 3px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 28px;
+        padding: 14px;
+        border-bottom: 3px solid #000;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      header,
+      section {
+        max-width: 900px;
+        margin: auto;
+        padding: 52px 5vw;
+        text-align: center;
+      }
+      header img {
+        width: min(220px, 55vw);
+        aspect-ratio: 1;
+        object-fit: contain;
+        background: #000;
+        padding: 22px;
+        border-radius: 24px;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 7vw, 3.8rem);
+        font-weight: 900;
+        margin: 20px 0 8px;
+      }
+      h2 {
+        font-size: clamp(1.3rem, 4vw, 2rem);
+        margin-bottom: 22px;
+      }
+      h3 {
+        font-size: 1rem;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 13px 26px;
+        background: #000;
+        color: #fff;
+        border: 3px solid #000;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: #fff;
+        color: #000;
+      }
+      fieldset {
+        border: 2px solid #000;
+        margin-bottom: 18px;
+        padding: 16px;
+        text-align: left;
+      }
+      legend {
+        padding: 0 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      label {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 6px 0;
+        cursor: pointer;
+      }
+      input {
+        appearance: none;
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border: 2px solid #000;
+        border-radius: 50%;
+      }
+      input:checked {
+        background: #000;
+        box-shadow: inset 0 0 0 3px #fff;
+      }
+      .sheet {
+        border-top: 3px solid #000;
+        text-align: left;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 36px 1fr 1.2fr;
+        gap: 12px;
+        padding: 16px 0;
+        border-bottom: 1px solid #000;
+      }
+      .line::before {
+        content: "";
+        width: 24px;
+        height: 24px;
+        border: 3px solid #000;
+        border-radius: 50%;
+      }
+      .line:hover::before {
+        background: #000;
+      }
+      .small {
+        font-size: 0.85rem;
+        margin-top: 14px;
+      }
+      footer {
+        padding: 28px 5vw;
+        text-align: center;
+        border-top: 3px solid #000;
+        font-size: 0.85rem;
+      }
+      @media (max-width: 600px) {
+        .line {
+          grid-template-columns: 36px 1fr;
+        }
+        .line p {
+          grid-column: 2;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="#mock">Mock test</a><a href="#exams">Exams</a
+      ><a href="#resources">Resources</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+
+    <header>
+      <img src="logo.png" alt="RGN Laboratory emblem" />
+      <h1>RGN Exams</h1>
+      <p>
+        Structured preparation for academic, professional and government
+        examinations.
+      </p>
+      <a class="btn" href="#mock">Take a mock test</a>
+    </header>
+
+    <main>
+      <section id="mock">
+        <h2>Warm-up test</h2>
+        <div id="quiz"></div>
+        <button class="btn" id="submit" type="button">Submit answers</button>
+        <p id="result" role="status" style="margin-top: 16px"></p>
+      </section>
+
+      <section id="exams">
+        <h2>Choose your exam</h2>
+        <div class="sheet">
+          <div class="line">
+            <h3>JEE and NEET</h3>
+            <p>
+              Physics, chemistry, mathematics and biology for engineering and
+              medical entrance.
+            </p>
+          </div>
+          <div class="line">
+            <h3>UPSC and State PSC</h3>
+            <p>Civil services: general studies, aptitude and answer writing.</p>
+          </div>
+          <div class="line">
+            <h3>TNPSC</h3>
+            <p>
+              Tamil Nadu state services, including Tamil and general studies.
+            </p>
+          </div>
+          <div class="line">
+            <h3>SSC and Banking</h3>
+            <p>
+              Quantitative aptitude, reasoning, English and general awareness.
+            </p>
+          </div>
+          <div class="line">
+            <h3>Railway exams</h3>
+            <p>Arithmetic, reasoning, general science and awareness.</p>
+          </div>
+          <div class="line">
+            <h3>GATE</h3>
+            <p>Core engineering and science subjects with aptitude.</p>
+          </div>
+          <div class="line">
+            <h3>CUET and other entrance exams</h3>
+            <p>Domain subjects, language and general tests.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="resources">
+        <h2>Resources</h2>
+        <div class="sheet">
+          <div class="line">
+            <h3>Mock tests</h3>
+            <p>Full-length timed tests. Coming soon.</p>
+          </div>
+          <div class="line">
+            <h3>Question banks</h3>
+            <p>Practice sets by topic, with solutions. Coming soon.</p>
+          </div>
+          <div class="line">
+            <h3>Previous-year papers</h3>
+            <p>Coming soon.</p>
+          </div>
+          <div class="line">
+            <h3>Performance tracking</h3>
+            <p>Your best warm-up score is saved in this browser.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 RGN Laboratory. Independent study resource, not affiliated with
+      any examination authority.
+    </footer>
+
+    <script>
+      const Q = [
+        ["What is 15% of 240?", ["24", "36", "42", "48"], 1],
+        [
+          "What is the SI unit of force?",
+          ["Joule", "Pascal", "Newton", "Watt"],
+          2,
+        ],
+        [
+          "Which Part of the Indian Constitution covers Fundamental Rights?",
+          ["Part III", "Part IV", "Part V", "Part II"],
+          0,
+        ],
+        ["What comes next: 2, 6, 12, 20, 30, …?", ["36", "40", "42", "44"], 2],
+        [
+          "What is the worst-case time of binary search?",
+          ["O(1)", "O(n)", "O(n log n)", "O(log n)"],
+          3,
+        ],
+      ];
+      const quiz = document.getElementById("quiz"),
+        result = document.getElementById("result"),
+        btn = document.getElementById("submit");
+      quiz.innerHTML = Q.map(
+        ([q, o], i) =>
+          `<fieldset><legend>Question ${i + 1}</legend><p>${q}</p>${o.map((t, j) => `<label><input type="radio" name="q${i}" value="${j}">${t}</label>`).join("")}</fieldset>`,
+      ).join("");
+      let best = 0,
+        done = false;
+      try {
+        best = Number(localStorage.getItem("rgnBest")) || 0;
+      } catch (e) {}
+      if (best)
+        result.textContent =
+          "Your best so far: " + best + " out of " + Q.length + ".";
+      btn.onclick = () => {
+        if (done) {
+          quiz.querySelectorAll("input").forEach((x) => {
+            x.checked = false;
+            x.disabled = false;
+          });
+          quiz
+            .querySelectorAll("label")
+            .forEach((l) => (l.style.fontWeight = ""));
+          result.textContent = "";
+          btn.textContent = "Submit answers";
+          done = false;
+          return;
+        }
+        let score = 0;
+        Q.forEach(([, , a], i) => {
+          const picked = quiz.querySelector(`[name=q${i}]:checked`);
+          if (picked && +picked.value === a) score++;
+          const right = quiz.querySelectorAll(`[name=q${i}]`)[a].parentNode;
+          right.style.fontWeight = "600";
+          right.append(
+            Object.assign(document.createElement("span"), {
+              className: "mark",
+              textContent: "✓ correct answer",
+            }),
+          );
+        });
+        best = Math.max(best, score);
+        try {
+          localStorage.setItem("rgnBest", best);
+        } catch (e) {}
+        quiz.querySelectorAll("input").forEach((x) => (x.disabled = true));
+        result.textContent =
+          "You scored " +
+          score +
+          " out of " +
+          Q.length +
+          ". Best: " +
+          best +
+          ".";
+        btn.textContent = "Try again";
+        done = true;
+      };
+      const clear = () =>
+        quiz.querySelectorAll(".mark").forEach((m) => m.remove());
+      btn.addEventListener("click", () => {
+        if (!done) clear();
+      });
+    </script>
+  </body>
+</html>
